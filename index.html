@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pastel Hate – Dilip ♥️ Khushi 💗</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #ffe9f3 0, #ffd1e3 40%, #f9d7ff 70%, #f5c4ff 100%);
+      overflow: hidden;
+      color: #5b324a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+    }
+
+    .bg-gradient {
+      position: fixed;
+      inset: -30%;
+      background:
+        radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.9), transparent 55%),
+        radial-gradient(circle at 100% 0, rgba(255, 212, 231, 0.9), transparent 60%),
+        radial-gradient(circle at 0 100%, rgba(255, 235, 248, 0.9), transparent 60%);
+      opacity: 0.9;
+      filter: blur(38px);
+      animation: drift 30s ease-in-out infinite alternate;
+      z-index: -2;
+    }
+
+    @keyframes drift {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-3%, -2%, 0) scale(1.03); }
+      100% { transform: translate3d(4%, 3%, 0) scale(1.02); }
+    }
+
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+    }
+
+    .wrapper {
+      position: relative;
+      width: min(460px, 92vw);
+      padding: 18px;
+      height: auto;
+    }
+
+    .card-3d {
+      position: relative;
+      border-radius: 30px;
+      padding: 26px 24px 20px;
+      background: #fff6fb;
+      border: 1px solid rgba(255, 182, 210, 0.8);
+      box-shadow:
+        0 24px 50px rgba(211, 143, 178, 0.55),
+        0 0 40px rgba(255, 209, 232, 0.9);
+      transform-style: preserve-3d;
+      transition: 0.18s;
+      overflow: hidden;
+    }
+
+    /* 🔥 PHOTO LAYER USING <img> */
+    .card-photo {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+.card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.38;          /* photo softness */
+  filter: blur(1px);       /* dreamy feel */
+  animation: kenburns 12s ease-in-out infinite;
+}
+    .pill,
+    .heart-orbit,
+    .heart-main,
+    h1,
+    .subtitle,
+    .typewriter,
+    .names,
+    .compliment,
+    .controls,
+    .hint {
+      position: relative;
+      z-index: 1; /* sab content photo ke upar */
+    }
+
+    .pill {
+      position: absolute;
+      top: 16px;
+      left: 24px;
+      padding: 4px 11px;
+      font-size: 0.68rem;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 999px;
+      border: 1px solid rgba(255, 176, 206, 0.9);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #b0567b;
+    }
+
+    .heart-orbit {
+      position: absolute;
+      top: -30px;
+      right: -30px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 1px dashed rgba(245, 142, 181, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: orbit 14s linear infinite;
+    }
+
+    .heart-orbit span {
+      font-size: 32px;
+      color: #ff6c99;
+    }
+
+    @keyframes orbit { to { transform: rotate(360deg); } }
+
+    .heart-main {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .heart-main-inner {
+      width: 86px;
+      height: 86px;
+      background: radial-gradient(circle, #ffffff, #ff8fb1 60%, #ff5c8d);
+      border-radius: 50%;
+      box-shadow: 0 0 25px rgba(255, 150, 190, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: beat 1.6s infinite;
+    }
+
+    .heart-main-inner.playing-heart {
+      animation: beatFast 1s infinite;
+      box-shadow: 0 0 30px rgba(255, 120, 170, 1);
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.07); }
+      50% { transform: scale(0.97); }
+      75% { transform: scale(1.05); }
+    }
+
+    @keyframes beatFast {
+      0%, 100% { transform: scale(1); }
+      20% { transform: scale(1.12); }
+      40% { transform: scale(0.98); }
+      60% { transform: scale(1.1); }
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 1.8rem;
+      color: #b24976;
+    }
+
+    .subtitle {
+      text-align: center;
+      margin-top: 6px;
+      color: #7a425b;
+    }
+
+    .typewriter {
+      margin-top: 18px;
+      text-align: center;
+      min-height: 1.4em;
+      font-size: 0.98rem;
+      color: #6c3b54;
+    }
+
+    .cursor { animation: blink 0.9s infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .names {
+      margin-top: 16px;
+      text-align: center;
+      color: #9b476b;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .names span {
+      background: linear-gradient(120deg, #ffb6d6, #ffd6ea);
+      -webkit-background-clip: text;
+      color: transparent;
+      font-weight: bold;
+    }
+
+    .compliment {
+      margin-top: 10px;
+      text-align: center;
+      color: #80425e;
+      font-size: 0.86rem;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    button {
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: radial-gradient(circle at top, #fff5fb, #ff9fbd 50%, #ff7aa9);
+      color: #fff;
+      cursor: pointer;
+      box-shadow:
+        0 12px 22px rgba(214, 120, 159, 0.45),
+        0 0 20px rgba(255, 185, 213, 0.9);
+    }
+
+    .hint {
+      text-align: center;
+      margin-top: 10px;
+      color: #a1597b;
+      font-size: 0.78rem;
+    }
+
+    .story-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.3s;
+      z-index: 9999;
+    }
+
+    .story-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .story-card {
+      width: min(420px, 90vw);
+      max-height: 80vh;
+      padding: 18px;
+      background: #fff7fc;
+      border-radius: 22px;
+      overflow-y: auto;
+      border: 1px solid #ffc4dd;
+      transform: scale(0.9);
+      opacity: 0;
+      transition: 0.25s;
+    }
+
+    .story-overlay.active .story-card {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .story-close {
+      background: none;
+      border: none;
+      color: #b0567b;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="bgCanvas"></canvas>
+  <div class="bg-gradient"></div>
+
+  <div class="wrapper">
+    <div class="card-3d" id="card3d">
+      <!-- 🔥 Khushi photo layer -->
+      <div class="card-photo">
+        <img src="khushi.jpg" alt="Khushi" />
+        <!-- ↑ yaha exact file name daalo, jaise IMG_2024.jpg -->
+      </div>
+
+      <div class="pill">Pastel Hate • Soft Mode</div>
+      <div class="heart-orbit"><span>❤</span></div>
+
+      <div class="heart-main">
+        <div class="heart-main-inner"><span>❤</span></div>
+      </div>
+
+      <h1>I HATE YOU</h1>
+      <p class="subtitle">Dilip ♥️ Khushi — thoda sa shor, bahut saara soft hate. 🌸</p>
+
+      <div class="typewriter">
+        <span id="type-text"></span><span class="cursor">|</span>
+      </div>
+
+      <p class="names"><span>Dilip ♥️ Khushi</span></p>
+
+      <p class="compliment" id="compliment">
+        Hum dono ka vibe pastel sunset jaisa hai — halka, warm, aur bahut pretty.
+      </p>
+
+      <div class="controls">
+        <button id="loveBtn">Heart Rain ☔❤</button>
+        <button id="musicBtn">Play Music 🎵</button>
+        <button id="lineBtn">New Compliment ✨</button>
+        <button id="storyBtn">Start Story 📖</button>
+      </div>
+
+      <p class="hint">Mobile full screen me dekho… pastel movie feel. 💗</p>
+    </div>
+  </div>
+
+  <div class="story-overlay" id="storyOverlay">
+    <div class="story-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="color:#b24976;">Dilip ♥️ Khushi – Soft Story</h3>
+        <button class="story-close" id="closeStoryBtn">✕</button>
+      </div>
+
+      <p>Ek normal sa din tha, par Dilip ke liye tab se special ban gaya jab ek naam baar baar nazar aata raha — Khushi.</p>
+      <p>Dono ki chat slow start hui, par comfort bohot fast aa gaya.</p>
+      <p>Jo baatein normally log ignore karte, dono unpe smile karte.</p>
+      <p>Misunderstandings bhi hui… but real connections always find a way back.</p>
+      <p>Aur aaj bhi notification aaye toh pehla guess wahi hota hai — Dilip ♥️ Khushi.</p>
+      <br>
+      <p style="text-align:right;color:#b24976;">💌 Soft. Real. Hate .</p>
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    const lines = [
+      "Hum dono ek dusre ke liye ho, jaise chai + baarish.",
+      "Pastel drawing jaisi Hate — cute, soft, warm.",
+      "Hum dono ek frame me ho toh scene aesthetic ho jata hai.",
+      "Real connections messy hote hain… par beautiful bhi."
+    ];
+    const typeSpan = document.getElementById("type-text");
+    let i = 0, j = 0, typing = true;
+
+    function typeLoop() {
+      const cur = lines[i];
+      if (typing) {
+        if (j < cur.length) {
+          typeSpan.textContent += cur[j++];
+          setTimeout(typeLoop, 60);
+        } else {
+          typing = false;
+          setTimeout(typeLoop, 1200);
+        }
+      } else {
+        if (j > 0) {
+          typeSpan.textContent = cur.substring(0, --j);
+          setTimeout(typeLoop, 35);
+        } else {
+          typing = true;
+          i = (i + 1) % lines.length;
+          setTimeout(typeLoop, 400);
+        }
+      }
+    }
+
+    function hearts(count) {
+      for (let k = 0; k < count; k++) {
+        setTimeout(() => {
+          const h = document.createElement("div");
+          h.textContent = "❤";
+          h.style.position = "fixed";
+          h.style.top = "-12vh";
+          h.style.left = Math.random() * 100 + "vw";
+          h.style.zIndex = "9999";
+
+          const isSpecial = Math.random() < 0.18;
+          const size = isSpecial ? 40 + Math.random() * 20 : 20 + Math.random() * 18;
+          h.style.fontSize = size + "px";
+
+          const hue = 330 + Math.random() * 30;
+          h.style.color = `hsl(${hue}, 85%, 72%)`;
+
+          const wind = (Math.random() < 0.5 ? -1 : 1) * (10 + Math.random() * 40);
+          const duration = (isSpecial ? 3200 : 2400) + Math.random() * 900;
+
+          h.animate([
+            { transform: "translate(0,0)", opacity: 1 },
+            { transform: `translate(${wind}px,120vh)`, opacity: 0.2 }
+          ], { duration, easing: "ease-in", fill: "forwards" });
+
+          document.body.appendChild(h);
+          setTimeout(() => h.remove(), duration + 200);
+        }, k * 80);
+      }
+    }
+
+    document.getElementById("loveBtn").onclick = () => hearts(25);
+
+    const bgMusic = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    const mainHeart = document.querySelector(".heart-main-inner");
+    let playing = false;
+
+    musicBtn.onclick = async () => {
+      if (!playing) {
+        await bgMusic.play();
+        playing = true;
+        musicBtn.textContent = "Pause Music ⏸";
+        mainHeart.classList.add("playing-heart");
+      } else {
+        bgMusic.pause();
+        playing = false;
+        musicBtn.textContent = "Play Music 🎵";
+        mainHeart.classList.remove("playing-heart");
+      }
+    };
+
+    const comp = document.getElementById("compliment");
+    const compLines = [
+      "Humari story + Tumhara reply = cutest combo.",
+      "Hum dono ek playlist ke do favourite gaane ho.",
+      "Hum dono ka frame automatic aesthetic hota hai.",
+      "Hum dono ko saath dekh kar sabka belief badhta hai.",
+      "Pastel world me bhi tum perfect pair lagte ho."
+    ];
+    document.getElementById("lineBtn").onclick =
+      () => comp.textContent = compLines[Math.floor(Math.random() * compLines.length)];
+
+    const overlay = document.getElementById("storyOverlay");
+    document.getElementById("storyBtn").onclick = () => overlay.classList.add("active");
+    document.getElementById("closeStoryBtn").onclick = () => overlay.classList.remove("active");
+    overlay.onclick = (e) => { if (e.target === overlay) overlay.classList.remove("active"); };
+
+    const canvas = document.getElementById("bgCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function resize() {
+      canvas.width = innerWidth;
+      canvas.height = innerHeight;
+    }
+    resize();
+    addEventListener("resize", resize);
+
+    let arr = [];
+    function makeHeart() {
+      return {
+        x: Math.random() * canvas.width,
+        y: canvas.height + Math.random() * 50,
+        s: 0.3 + Math.random() * 0.6,
+        drift: (Math.random() - 0.5) * 0.3,
+        size: 14 + Math.random() * 8,
+        a: 0.25 + Math.random() * 0.3
+      };
+    }
+    for (let k = 0; k < 35; k++) arr.push(makeHeart());
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      arr.forEach(h => {
+        ctx.globalAlpha = h.a;
+        ctx.font = h.size + "px system-ui";
+        ctx.fillStyle = "rgba(255,170,200,.9)";
+        ctx.fillText("❤", h.x, h.y);
+        h.y -= h.s;
+        h.x += h.drift;
+        if (h.y < -40) Object.assign(h, makeHeart());
+      });
+      requestAnimationFrame(draw);
+    }
+
+    window.onload = () => {
+      typeLoop();
+      draw();
+    };
+  </script>
+</body>
+</html>
